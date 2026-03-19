@@ -267,7 +267,7 @@ spec: PSL; urlPrefix: https://publicsuffix.org/list/
       <a>response</a>'s [=response/url=]. This includes the <a>network
       cache</a>, of course, but will also remove data from various other caches
       which a user agent implements (prerendered pages, script caches, shader
-      caches, [=Accept-CH cache=], etc.).
+      caches, compression dictionary caches, [=Accept-CH cache=], etc.).
 
       Implementation details are in [[#clear-cache]].
 
@@ -307,9 +307,9 @@ spec: PSL; urlPrefix: https://publicsuffix.org/list/
         </pre>
       </div>
 
-      Note: Clearing cookies should also clear the [=Accept-CH cache=] for
-      <a>origin</a>. This is because the cache is also cleared if the user
-      manually clears cookies.
+      Note: Clearing cookies should also clear the [=Accept-CH cache=] and
+      compression dictionary cache for <a>origin</a>. This is because the
+      caches are also cleared if the user manually clears cookies.
 
   :   "<dfn grammar>`storage`</dfn>"
   ::  The "`storage`" type indicates that the server wishes to remove
@@ -582,8 +582,9 @@ spec: PSL; urlPrefix: https://publicsuffix.org/list/
         ISSUE: We're dealing with the network cache here, as defined in [[!RFC7234]], but that's not
         nearly everything a user agent caches. How hand-wavey with the vendor-specific section can
         we be? For instance, Chrome clears out prerendered pages, script caches, WebGL shader
-        caches, WebRTC bits and pieces, address bar suggestion caches, various networking bits that
-        aren't representations (HSTS/HPKP, SCDH, etc.). Perhaps [[STORAGE]] will make this clearer?
+        caches, compression dictionary caches, WebRTC bits and pieces, address bar suggestion caches,
+        various networking bits that aren't representations (HSTS/HPKP, SCDH, etc.). Perhaps
+        [[STORAGE]] will make this clearer?
   </ol>
 
   <h4 id="clear-cookies">
